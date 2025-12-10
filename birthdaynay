@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday, Ma'am Yna! 💗</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #ffd7ec;
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        color: #ff5fa2;
+        font-size: 40px;
+        margin-top: 50px;
+        text-shadow: 0 0 10px white;
+    }
+
+    /* Image Frame */
+    .photo-frame {
+        margin: 30px auto;
+        width: 85%;
+        max-width: 400px;
+        padding: 10px;
+        background: #ffb6d9;
+        border-radius: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .photo-frame img {
+        width: 100%;
+        border-radius: 15px;
+    }
+
+    /* Click to Reveal Box */
+    .reveal-box {
+        margin: 40px auto;
+        background: #ffffff;
+        width: 80%;
+        max-width: 700px;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .reveal-box:hover {
+        transform: scale(1.03);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .hidden-message {
+        display: none;
+        color: #ff5fa2;
+        font-size: 18px;
+        white-space: pre-line;
+        padding: 20px;
+        animation: fadeIn 1s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Sparkles */
+    .sparkle {
+        position: fixed;
+        top: -10px;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: -1;
+    }
+    .sparkle span {
+        position: absolute;
+        display: block;
+        width: 8px;
+        height: 8px;
+        background: #ff9acb;
+        border-radius: 50%;
+        opacity: 0.7;
+        animation: floatDown linear infinite;
+    }
+    @keyframes floatDown {
+        0% { transform: translateY(-50px); }
+        100% { transform: translateY(110vh); }
+    }
+</style>
+
+</head>
+<body>
+
+<h1>💗 Happy Birthday, Ma'am Yna! 💗</h1>
+
+<!-- PHOTO -->
+<div class="photo-frame">
+    <img src="data:image/jpeg;base64,3qeeSc1lmvYgtDkG04Cm1IgpgXLWLfIO4HNb1tE0sg9B1rMsY8KWrbtNsVs8rcZ7...ZuCe3tTY7T7RbSTIuQo9KCPMkCbck8YrSv79NMto7K3T9+cMeOB61cV3E2f/9k=" alt="Ma'am Yna">
+</div>
+
+<!-- MUSIC -->
+<div style="margin-top:20px;">
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/Z9lMnImerWo?autoplay=1&loop=1&playlist=Z9lMnImerWo"
+frameborder="0" allow="autoplay"></iframe>
+</div>
+
+<!-- CLICK TO REVEAL -->
+<div class="reveal-box" onclick="revealMessage()">
+    <h2 style="color:#ff5fa2; margin:0;">💗 Click to Reveal Your Message 💗</h2>
+    <div class="hidden-message" id="message">
+[Your full birthday message stays here, unchanged]
+    </div>
+</div>
+
+<!-- SPARKLES -->
+<div class="sparkle" id="sparkles"></div>
+
+<script>
+function revealMessage() {
+    document.getElementById("message").style.display = "block";
+}
+
+function createSparkles() {
+    const sparkleContainer = document.getElementById("sparkles");
+    for (let i = 0; i < 25; i++) {
+        let s = document.createElement("span");
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.animationDuration = (3 + Math.random() * 5) + "s";
+        s.style.animationDelay = Math.random() + "s";
+        sparkleContainer.appendChild(s);
+    }
+}
+createSparkles();
+</script>
+
+</body>
+</html>
